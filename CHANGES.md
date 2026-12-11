@@ -1,6 +1,14 @@
 CHANGES
 =======
 
+4.53 (Unreleased)
+-----------------
+
+- `Service` class
+    * Added the `isIntrospectionSufficientWithoutScopes()` method.
+    * Added the `setIntrospectionSufficientWithoutScopes(boolean)` method.
+
+
 4.52 (Unreleased)
 -----------------
 
