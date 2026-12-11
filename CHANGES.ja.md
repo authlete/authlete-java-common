@@ -1,6 +1,14 @@
 変更点
 ======
 
+4.53 (未リリース)
+-----------------
+
+- `Service` クラス
+    * `isIntrospectionSufficientWithoutScopes()` メソッドを追加。
+    * `setIntrospectionSufficientWithoutScopes(boolean)` メソッドを追加。
+
+
 4.52 (未リリース)
 -----------------
 
