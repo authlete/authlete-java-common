@@ -172,6 +172,7 @@ class AuthleteApiImpl extends AuthleteApiBasicImpl
     private static final String SERVICE_GET_API_PATH                      = "/api/service/get/%d";
     private static final String SERVICE_GET_LIST_API_PATH                 = "/api/service/get/list";
     private static final String SERVICE_JWKS_GET_API_PATH                 = "/api/service/jwks/get";
+    private static final String SERVICE_JWKS_API_PATH                     = "/api/jwks";
     private static final String SERVICE_UPDATE_API_PATH                   = "/api/service/update/%d";
     private static final String CLIENT_CREATE_API_PATH                    = "/api/client/create";
     private static final String CLIENT_REGISTRATION_API_PATH              = "/api/client/registration";
@@ -352,6 +353,12 @@ class AuthleteApiImpl extends AuthleteApiBasicImpl
     }
 
 
+    private <TResponse> TResponse callServicePutApi(String path, Object request, Class<TResponse> responseClass, Options options)
+    {
+        return callPutApi(mServiceAuth, path, request, responseClass, options);
+    }
+
+
     private abstract static class ApiCaller<TResponse> implements AuthleteApiCall<TResponse>
     {
         protected final String mPath;
@@ -520,6 +527,22 @@ class AuthleteApiImpl extends AuthleteApiBasicImpl
         public TResponse call()
         {
             return callServicePostApi(mPath, mRequest, mResponseClass, mOptions);
+        }
+    }
+
+
+    private class ServicePutApiCaller<TResponse> extends ApiCaller<TResponse>
+    {
+        ServicePutApiCaller(Class<TResponse> responseClass, Object request, String path)
+        {
+            super(responseClass, request, path);
+        }
+
+
+        @Override
+        public TResponse call()
+        {
+            return callServicePutApi(mPath, mRequest, mResponseClass, mOptions);
         }
     }
 
@@ -915,6 +938,32 @@ class AuthleteApiImpl extends AuthleteApiBasicImpl
                         String.class, SERVICE_JWKS_GET_API_PATH)
                         .addParam("pretty", pretty)
                         .addParam("includePrivateKeys", includePrivateKeys)
+                        .setOptions(options));
+    }
+
+
+    @Override
+    public String updateServiceJwks(String jwks, Options options) throws AuthleteApiException
+    {
+        // Note that the /jwks API is not available in Authlete 2.x,
+        // so the executeApiCall below will throw an exception.
+
+        return executeApiCall(
+                new ServicePutApiCaller<String>(
+                        String.class, jwks, SERVICE_JWKS_API_PATH)
+                        .setOptions(options));
+    }
+
+
+    @Override
+    public void deleteServiceJwks(Options options) throws AuthleteApiException
+    {
+        // Note that the /jwks API is not available in Authlete 2.x,
+        // so the executeApiCall below will throw an exception.
+
+        executeApiCall(
+                new ServiceDeleteApiCaller(
+                        SERVICE_JWKS_API_PATH)
                         .setOptions(options));
     }
 

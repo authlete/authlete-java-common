@@ -1,6 +1,16 @@
 CHANGES
 =======
 
+4.55 (Unreleased)
+-----------------
+
+- `AuthleteApi` interface
+    * Added the `updateServiceJwks(String)` method.
+    * Added the `updateServiceJwks(String, Options)` method.
+    * Added the `deleteServiceJwks()` method.
+    * Added the `deleteServiceJwks(Options)` method.
+
+
 4.54 (2026-12-17)
 -----------------
 

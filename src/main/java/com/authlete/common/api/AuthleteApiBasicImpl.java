@@ -69,6 +69,7 @@ public abstract class AuthleteApiBasicImpl implements AuthleteApi
     {
         GET,
         POST,
+        PUT,
         DELETE
     }
 
@@ -170,6 +171,17 @@ public abstract class AuthleteApiBasicImpl implements AuthleteApi
             Object requestBody, Class<TResponse> responseClass, Options options) throws AuthleteApiException
     {
         return callApi(AuthleteApiBasicImpl.HttpMethod.POST, auth, path, null, requestBody, responseClass, options);
+    }
+
+
+    /**
+     * Call an API with HTTP PUT method.
+     */
+    protected <TResponse> TResponse callPutApi(
+            String auth, String path,
+            Object requestBody, Class<TResponse> responseClass, Options options) throws AuthleteApiException
+    {
+        return callApi(AuthleteApiBasicImpl.HttpMethod.PUT, auth, path, null, requestBody, responseClass, options);
     }
 
 
@@ -856,8 +868,10 @@ public abstract class AuthleteApiBasicImpl implements AuthleteApi
 
     private static void writeContent(ConnectionContext ctx, Object requestBody) throws IOException
     {
-        // Convert the object to JSON.
-        String json = Utils.toJson(requestBody);
+        // A string is sent as-is because it already holds JSON. Converting
+        // it would send it as a JSON string literal.
+        String json = (requestBody instanceof String)
+                ? (String)requestBody : Utils.toJson(requestBody);
 
         // Get the UTF-8 representation.
         byte[] bytes = getBytesUTF8(json);
