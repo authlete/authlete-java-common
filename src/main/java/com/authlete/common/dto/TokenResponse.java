@@ -760,6 +760,76 @@ import com.authlete.common.util.Utils;
  * </p>
  *
  * <hr>
+ * <h3>{@link Action#JWT_BEARER JWT_BEARER}</b> + Workload Authorization Grant (Authlete 3.0.41 onwards)</h3>
+ *
+ * <p>
+ * When the value of {@code "action"} is {@code "JWT_BEARER"} and the value of
+ * {@code "wagUsed"} is {@code true}, it indicates that Workload Authorization
+ * Grant (WAG) was used.
+ * </p>
+ *
+ * <p>
+ * In this case, Authlete issues an access token that is not associated with
+ * any OAuth client but is associated with a workload (also referred to as
+ * AI agent in the WAG context). Therefore, client information is not available,
+ * but instead, workload information is available through the {@code workload}
+ * property (see {@link #getWorkload()}).
+ * </p>
+ *
+ * <p>
+ * Most of the validation steps performed on Authlete side are the same as
+ * those performed for usual JWT Authorization Grant. Additional validation
+ * steps for WAG are as follows:
+ * </p>
+ *
+ * <ol>
+ * <li>Confirm that the {@code aud} claim in the assertion holds a single value
+ *     (meaning that an error is reported if the value of the {@code aud} claim
+ *     is a JSON array and the size of the array is 2 or greater).
+ * <li>Confirm that the assertion contains the {@code iat} claim and the current
+ *     time is equal to or after the time indicated by the claim.
+ * <li>Confirm that the assertion contains the {@code jti} claim and its value
+ *     is a JSON string.
+ * <li>Confirm that the {@code iss} claim in the assertion matches the identifier
+ *     of a registered Workload Identity Provider (see
+ *     {@link Service#getWorkloadIdentityProviders()}).
+ * <li>Confirm that the assertion contains the claim specified by the
+ *     {@code tenantClaimName} property of the Workload Identity Provider (see
+ *     {@link WorkloadIdentityProvider#getTenantClaimName()}). If the
+ *     {@code tenantClaimName} is not set or an empty string, this check is not
+ *     performed.
+ * <li>Confirm that the value of the {@code nickname} claim is a JSON string if
+ *     the assertion contains the claim.
+ * <li>Confirm that the value of the {@code scope} claim is a JSON string if
+ *     the assertion contains the claim.
+ * <li>Verify the signature of the assertion.
+ * </ol>
+ *
+ * <p>
+ * The major behavior differences between usual JWT Authorization Grant and
+ * Workload Authorization Grant are as follows:
+ * </p>
+ *
+ * <ul>
+ * <li>The signature of the assertion is verified.
+ * <li>An access token is issued.
+ * </ul>
+ *
+ * <p>
+ * If {@code "action"} is {@code "JWT_BEARER"} and {@code "wagUsed"} is
+ * {@code true}, you can construct a token response with the
+ * {@code responseContent} like below:
+ * </p>
+ *
+ * <pre style="border: solid 1px black; padding: 0.5em;">
+ * HTTP/1.1 200 OK
+ * Content-Type: application/json
+ * Cache-Control: no-store
+ * Pragma: no-cache
+ *
+ * <i>(The value returned from {@link #getResponseContent()})</i></pre>
+ *
+ * <hr>
  * <h3>{@link Action#ID_TOKEN_REISSUABLE ID_TOKEN_REISSUABLE}</b> (Authlete 2.3.8 onwards)</h3>
  *
  * <p>
@@ -1217,7 +1287,7 @@ import com.authlete.common.util.Utils;
  */
 public class TokenResponse extends ApiResponse
 {
-    private static final long serialVersionUID = 23L;
+    private static final long serialVersionUID = 24L;
 
 
     /**
@@ -1675,6 +1745,22 @@ public class TokenResponse extends ApiResponse
      * @since Authlete 3.0.28
      */
     private String attestationChallenge;
+
+    /**
+     * The flag indicating whether Workload Authorization Grant was used.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private boolean wagUsed;
+
+    /**
+     * Workload-identifying information.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private Workload workload;
 
 
     /**
@@ -3939,5 +4025,82 @@ public class TokenResponse extends ApiResponse
     public void setAttestationChallenge(String challenge)
     {
         this.attestationChallenge = challenge;
+    }
+
+
+    /**
+     * Get the flag indicating whether Workload Authorization Grant was used.
+     *
+     * <p>
+     * If the token request succeeded and this property is {@code true},
+     * information about the workload is available through the {@code workload}
+     * property (see {@link #getWorkload()}).
+     * </p>
+     *
+     * @return
+     *         {@code true} if Workload Authorization Grant was used.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public boolean isWagUsed()
+    {
+        return wagUsed;
+    }
+
+
+    /**
+     * Set the flag indicating whether Workload Authorization Grant was used.
+     *
+     * @param used
+     *         {@code true} to indicate that Workload Authorization Grant was
+     *         used.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public void setWagUsed(boolean used)
+    {
+        this.wagUsed = used;
+    }
+
+
+    /**
+     * Get the workload-identifying information.
+     *
+     * <p>
+     * This information is available when the access token was issued using the
+     * Workload Authorization Grant (WAG).
+     * </p>
+     *
+     * @return
+     *         The workload-identifying information.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public Workload getWorkload()
+    {
+        return workload;
+    }
+
+
+    /**
+     * Set the workload-identifying information.
+     *
+     * <p>
+     * This information is available when the access token was issued using the
+     * Workload Authorization Grant (WAG).
+     * </p>
+     *
+     * @param workload
+     *         The workload-identifying information.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public void setWorkload(Workload workload)
+    {
+        this.workload = workload;
     }
 }
