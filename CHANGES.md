@@ -1,6 +1,9 @@
 CHANGES
 =======
 
+4.54 (2026-12-17)
+-----------------
+
 - `IntrospectionResponse` class
     * Added the `getWorkload()` method.
     * Added the `setWorkload(Workload)` method.

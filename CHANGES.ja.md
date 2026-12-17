@@ -1,6 +1,9 @@
 変更点
 ======
 
+4.54 (2026 年 12 月 17 日)
+--------------------------
+
 - `IntrospectionResponse` クラス
     * `getWorkload()` メソッドを追加。
     * `setWorkload(Workload)` メソッドを追加。
