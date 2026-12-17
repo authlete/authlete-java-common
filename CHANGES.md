@@ -1,7 +1,36 @@
 CHANGES
 =======
 
-4.53 (Unreleased)
+- `IntrospectionResponse` class
+    * Added the `getWorkload()` method.
+    * Added the `setWorkload(Workload)` method.
+    * Added the `getRoles()` method.
+    * Added the `setRoles(String[])` method.
+    * Added the `getGroups()` method.
+    * Added the `setGroups(String[])` method.
+    * Added the `getEntitlements()` method.
+    * Added the `setEntitlements(String[])` method.
+
+- `Service` class
+    * Added the `isWagSupported()` method.
+    * Added the `setWagSupported(boolean)` method.
+    * Added the `getWorkloadIdentityProviders()` method.
+    * Added the `setWorkloadIdentityProviders(WorkloadIdentityProvider[])` method.
+    * Added the `isWagResourceOptional()` method.
+    * Added the `setWagResourceOptional(boolean)` method.
+
+- `TokenResponse` class
+    * Added the `isWagUsed()` method.
+    * Added the `setWagUsed(boolean)` method.
+    * Added the `getWorkload()` method.
+    * Added the `setWorkload(Workload)` method.
+
+- New types
+    * `Workload` class
+    * `WorkloadIdentityProvider` class
+
+
+4.53 (2026-12-17)
 -----------------
 
 - `Service` class
@@ -9,7 +38,7 @@ CHANGES
     * Added the `setIntrospectionSufficientWithoutScopes(boolean)` method.
 
 
-4.52 (Unreleased)
+4.52 (2026-11-18)
 -----------------
 
 - `Service` class

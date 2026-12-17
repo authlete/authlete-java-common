@@ -266,6 +266,57 @@ import com.authlete.common.types.UserCodeCharset;
  *       </table>
  *     </td>
  *   </tr>
+ *   <tr>
+ *     <td>{@code workload}</td>
+ *     <td>object</td>
+ *     <td>
+ *       <p>
+ *       Information about the workload to which the access token was issued.
+ *       This property is available if Workload Authorization Grant (a profile
+ *       of JWT Authorization Grant) was used for access token issuance. The
+ *       information is represented by the {@link Workload} class.
+ *       </p>
+ *     </td>
+ *   </tr>
+ *   <tr>
+ *     <td>{@code roles}</td>
+ *     <td>array</td>
+ *     <td>
+ *       <p>
+ *       A string array listing roles associated with the access token.
+ *       This corresponds to the {@code roles} claim defined in RFC 9068.
+ *       This property is available if Workload Authorization Grant (WAG) was
+ *       used for access token issuance and the WAG assertion contained a
+ *       {@code roles} claim.
+ *       </p>
+ *     </td>
+ *   </tr>
+ *   <tr>
+ *     <td>{@code groups}</td>
+ *     <td>array</td>
+ *     <td>
+ *       <p>
+ *       A string array listing groups associated with the access token.
+ *       This corresponds to the {@code groups} claim defined in RFC 9068.
+ *       This property is available if Workload Authorization Grant (WAG) was
+ *       used for access token issuance and the WAG assertion contained a
+ *       {@code groups} claim.
+ *       </p>
+ *     </td>
+ *   </tr>
+ *   <tr>
+ *     <td>{@code entitlements}</td>
+ *     <td>array</td>
+ *     <td>
+ *       <p>
+ *       A string array listing entitlements associated with the access token.
+ *       This corresponds to the {@code entitlements} claim defined in RFC 9068.
+ *       This property is available if Workload Authorization Grant (WAG) was
+ *       used for access token issuance and the WAG assertion contained a
+ *       {@code entitlements} claim.
+ *       </p>
+ *     </td>
+ *   </tr>
  * </table>
  *
  * <p>
@@ -309,6 +360,10 @@ import com.authlete.common.types.UserCodeCharset;
  * </p>
  *
  * <p>
+ * Workload Authorization Grant (WAG) is supported since Authlete 3.0.41.
+ * </p>
+ *
+ * <p>
  * Some Authlete APIs (e.g. {@code /api/auth/authorization/issue}) recognize
  * the {@code jwtAtClaims} request parameter since Authlete 2.3. Its format is
  * JSON object. The content of the JSON object will be merged into the payload
@@ -330,7 +385,7 @@ import com.authlete.common.types.UserCodeCharset;
  */
 public class Service implements Serializable
 {
-    private static final long serialVersionUID = 94L;
+    private static final long serialVersionUID = 95L;
 
 
     /*
@@ -2173,6 +2228,35 @@ public class Service implements Serializable
      * @since Authlete 3.0.41
      */
     private boolean introspectionSufficientWithoutScopes;
+
+
+    /**
+     * The flag indicating whether Workload Authorization Grant (WAG) is
+     * supported.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private boolean wagSupported;
+
+
+    /**
+     * Trusted Workload Identity Providers.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private WorkloadIdentityProvider[] workloadIdentityProviders;
+
+
+    /**
+     * The flag indicating whether the resource request parameter is optional
+     * in workload authorization grant requests.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private boolean wagResourceOptional;
 
 
     /**
@@ -14399,6 +14483,119 @@ public class Service implements Serializable
     public Service setIntrospectionSufficientWithoutScopes(boolean sufficient)
     {
         this.introspectionSufficientWithoutScopes = sufficient;
+
+        return this;
+    }
+
+
+    /**
+     * Get the flag indicating whether Workload Authorization Grant (WAG) is
+     * supported.
+     *
+     * @return
+     *        {@code true} if Workload Authorization Grant (WAG) is supported.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public boolean isWagSupported()
+    {
+        return wagSupported;
+    }
+
+
+    /**
+     * Set the flag indicating whether Workload Authorization Grant (WAG) is
+     * supported.
+     *
+     * @param wagSupported
+     *         {@code true} to support Workload Authorization Grant (WAG).
+     *
+     * @return
+     *         {@code this} object.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public Service setWagSupported(boolean wagSupported)
+    {
+        this.wagSupported = wagSupported;
+
+        return this;
+    }
+
+
+    /**
+     * Get the trusted Workload Identity Providers. This service accepts
+     * Workload Authorization Grant (WAG) JWTs issued by the providers.
+     *
+     * @return
+     *         Trusted Workload Identity Providers.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public WorkloadIdentityProvider[] getWorkloadIdentityProviders()
+    {
+        return workloadIdentityProviders;
+    }
+
+
+    /**
+     * Set the trusted Workload Identity Providers. This service accepts
+     * Workload Authorization Grant (WAG) JWTs issued by the providers.
+     *
+     * @param workloadIdentityProviders
+     *         Trusted Workload Identity Providers.
+     *
+     * @return
+     *         {@code this} object.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public Service setWorkloadIdentityProviders(WorkloadIdentityProvider[] workloadIdentityProviders)
+    {
+        this.workloadIdentityProviders = workloadIdentityProviders;
+
+        return this;
+    }
+
+
+    /**
+     * Get the flag indicating whether the {@code resource} request parameter
+     * is optional in workload authorization grant requests.
+     *
+     * @return
+     *         {@code true} if the {@code resource} request parameter is
+     *         optional in workload authorization grant requests.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public boolean isWagResourceOptional()
+    {
+        return wagResourceOptional;
+    }
+
+
+    /**
+     * Set the flag indicating whether the {@code resource} request parameter
+     * is optional in workload authorization grant requests.
+     *
+     * @param optional
+     *         {@code true} to make the {@code resource} request parameter
+     *         optional in workload authorization grant requests.
+     *
+     * @return
+     *         {@code this} object.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public Service setWagResourceOptional(boolean optional)
+    {
+        this.wagResourceOptional = optional;
 
         return this;
     }

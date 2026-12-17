@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2025 Authlete, Inc.
+ * Copyright (C) 2014-2026 Authlete, Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -268,7 +268,7 @@ import com.authlete.common.util.Utils;
  */
 public class IntrospectionResponse extends ApiResponse
 {
-    private static final long serialVersionUID = 24L;
+    private static final long serialVersionUID = 25L;
 
 
     /**
@@ -632,6 +632,42 @@ public class IntrospectionResponse extends ApiResponse
      * @since Authlete 2.3.27
      */
     private boolean responseSigningRequired;
+
+
+    /**
+     * Information about the workload.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private Workload workload;
+
+
+    /**
+     * The roles.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private String[] roles;
+
+
+    /**
+     * The groups.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private String[] groups;
+
+
+    /**
+     * The entitlements.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    private String[] entitlements;
 
 
     /**
@@ -2194,5 +2230,177 @@ public class IntrospectionResponse extends ApiResponse
     public void setResponseSigningRequired(boolean responseSigningRequired)
     {
         this.responseSigningRequired = responseSigningRequired;
+    }
+
+
+    /**
+     * Get the workload to which the access token was issued.
+     *
+     * <p>
+     * This property is available if Workload Authorization Grant (WAG) was
+     * used for access token issuance.
+     * </p>
+     *
+     * @return
+     *         The workload to which the access token was issued.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public Workload getWorkload()
+    {
+        return workload;
+    }
+
+
+    /**
+     * Set the workload to which the access token was issued.
+     *
+     * <p>
+     * This property is available if Workload Authorization Grant (WAG) was
+     * used for access token issuance.
+     * </p>
+     *
+     * @param workload
+     *         The workload to which the access token was issued.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public void setWorkload(Workload workload)
+    {
+        this.workload = workload;
+    }
+
+
+    /**
+     * Get the roles associated with the access token. This corresponds to
+     * the {@code roles} claim defined in RFC 9068.
+     *
+     * <p>
+     * This property is available if Workload Authorization Grant (WAG) was
+     * used for access token issuance and the WAG assertion contained a
+     * {@code roles} claim.
+     * </p>
+     *
+     * @return
+     *         The roles associated with the access token.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public String[] getRoles()
+    {
+        return roles;
+    }
+
+
+    /**
+     * Set the roles associated with the access token. This corresponds to
+     * the {@code roles} claim defined in RFC 9068.
+     *
+     * <p>
+     * This property is available if Workload Authorization Grant (WAG) was
+     * used for access token issuance and the WAG assertion contained a
+     * {@code roles} claim.
+     * </p>
+     *
+     * @param roles
+     *         The roles associated with the access token.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public void setRoles(String[] roles)
+    {
+        this.roles = roles;
+    }
+
+
+    /**
+     * Get the groups associated with the access token. This corresponds to
+     * the {@code groups} claim defined in RFC 9068.
+     *
+     * <p>
+     * This property is available if Workload Authorization Grant (WAG) was
+     * used for access token issuance and the WAG assertion contained a
+     * {@code groups} claim.
+     * </p>
+     *
+     * @return
+     *         The groups associated with the access token.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public String[] getGroups()
+    {
+        return groups;
+    }
+
+
+    /**
+     * Set the groups associated with the access token. This corresponds to
+     * the {@code groups} claim defined in RFC 9068.
+     *
+     * <p>
+     * This property is available if Workload Authorization Grant (WAG) was
+     * used for access token issuance and the WAG assertion contained a
+     * {@code groups} claim.
+     * </p>
+     *
+     * @param groups
+     *         The groups associated with the access token.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public void setGroups(String[] groups)
+    {
+        this.groups = groups;
+    }
+
+
+    /**
+     * Get the entitlements associated with the access token. This corresponds to
+     * the {@code entitlements} claim defined in RFC 9068.
+     *
+     * <p>
+     * This property is available if Workload Authorization Grant (WAG) was
+     * used for access token issuance and the WAG assertion contained a
+     * {@code entitlements} claim.
+     * </p>
+     *
+     * @return
+     *         The entitlements associated with the access token.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public String[] getEntitlements()
+    {
+        return entitlements;
+    }
+
+
+    /**
+     * Set the entitlements associated with the access token. This corresponds to
+     * the {@code entitlements} claim defined in RFC 9068.
+     *
+     * <p>
+     * This property is available if Workload Authorization Grant (WAG) was
+     * used for access token issuance and the WAG assertion contained a
+     * {@code entitlements} claim.
+     * </p>
+     *
+     * @param entitlements
+     *         The entitlements associated with the access token.
+     *
+     * @since 4.54
+     * @since Authlete 3.0.41
+     */
+    public void setEntitlements(String[] entitlements)
+    {
+        this.entitlements = entitlements;
     }
 }
