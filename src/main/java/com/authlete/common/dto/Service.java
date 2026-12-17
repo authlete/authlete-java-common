@@ -2166,6 +2166,16 @@ public class Service implements Serializable
 
 
     /**
+     * The flag indicating whether the introspection API reports that an
+     * access token is sufficient when no scopes are required.
+     *
+     * @since 4.53
+     * @since Authlete 3.0.41
+     */
+    private boolean introspectionSufficientWithoutScopes;
+
+
+    /**
      * Get the service number.
      *
      * @return
@@ -14318,6 +14328,77 @@ public class Service implements Serializable
     public Service setClientAssertionSignAlgOptional(boolean optional)
     {
         this.clientAssertionSignAlgOptional = optional;
+
+        return this;
+    }
+
+
+    /**
+     * Get the flag indicating whether the introspection API reports that an
+     * access token is sufficient when no scopes are required.
+     *
+     * <p>
+     * This flag affects the {@code sufficient} response parameter of the
+     * {@code /auth/introspection} API ({@link IntrospectionResponse#isSufficient()}).
+     * </p>
+     *
+     * <p>
+     * When this flag is {@code false} (the default), {@code sufficient} is
+     * {@code true} only when the {@code scopes} request parameter
+     * ({@link IntrospectionRequest#getScopes()}) is specified and the access
+     * token covers all the scopes. When {@code scopes} is omitted,
+     * {@code sufficient} is {@code false} even if the {@code action} response
+     * parameter is {@link IntrospectionResponse.Action#OK OK}.
+     * </p>
+     *
+     * <p>
+     * When this flag is {@code true}, {@code sufficient} is {@code true} also
+     * when {@code scopes} is omitted or an empty array, as long as the other
+     * validations succeed. For example, when the {@code resources} request
+     * parameter is specified, the access token still has to cover the
+     * resources. This is the behavior of Authlete 2.2.
+     * </p>
+     *
+     * <p>
+     * Note that, unlike Authlete 2.2, invalid scope names in {@code scopes}
+     * are not ignored even when this flag is {@code true}.
+     * </p>
+     *
+     * @return
+     *         {@code true} if the introspection API reports that an access
+     *         token is sufficient when no scopes are required.
+     *
+     * @since 4.53
+     * @since Authlete 3.0.41
+     */
+    public boolean isIntrospectionSufficientWithoutScopes()
+    {
+        return introspectionSufficientWithoutScopes;
+    }
+
+
+    /**
+     * Set the flag indicating whether the introspection API reports that an
+     * access token is sufficient when no scopes are required.
+     *
+     * <p>
+     * See the description of {@link #isIntrospectionSufficientWithoutScopes()}
+     * for details.
+     * </p>
+     *
+     * @param sufficient
+     *         {@code true} to make the introspection API report that an
+     *         access token is sufficient when no scopes are required.
+     *
+     * @return
+     *         {@code this} object.
+     *
+     * @since 4.53
+     * @since Authlete 3.0.41
+     */
+    public Service setIntrospectionSufficientWithoutScopes(boolean sufficient)
+    {
+        this.introspectionSufficientWithoutScopes = sufficient;
 
         return this;
     }
