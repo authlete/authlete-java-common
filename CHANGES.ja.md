@@ -10,17 +10,45 @@
     * `deleteServiceJwks()` メソッドを追加。
     * `deleteServiceJwks(Options)` メソッドを追加。
 
+- `IntrospectionResponse` クラス
+    * `getWorkload()` メソッドを追加。
+    * `setWorkload(Workload)` メソッドを追加。
+    * `getRoles()` メソッドを追加。
+    * `setRoles(String[])` メソッドを追加。
+    * `getGroups()` メソッドを追加。
+    * `setGroups(String[])` メソッドを追加。
+    * `getEntitlements()` メソッドを追加。
+    * `setEntitlements(String[])` メソッドを追加。
 
-4.53 (未リリース)
------------------
+- `Service` クラス
+    * `isWagSupported()` メソッドを追加。
+    * `setWagSupported(boolean)` メソッドを追加。
+    * `getWorkloadIdentityProviders()` メソッドを追加。
+    * `setWorkloadIdentityProviders(WorkloadIdentityProvider[])` メソッドを追加。
+    * `isWagResourceOptional()` メソッドを追加。
+    * `setWagResourceOptional(boolean)` メソッドを追加。
+
+- `TokenResponse` クラス
+    * `isWagUsed()` メソッドを追加。
+    * `setWagUsed(boolean)` メソッドを追加。
+    * `getWorkload()` メソッドを追加。
+    * `setWorkload(Workload)` メソッドを追加。
+
+- 新しい型
+    * `Workload` クラス
+    * `WorkloadIdentityProvider` クラス
+
+
+4.53 (2026 年 12 月 17 日)
+--------------------------
 
 - `Service` クラス
     * `isIntrospectionSufficientWithoutScopes()` メソッドを追加。
     * `setIntrospectionSufficientWithoutScopes(boolean)` メソッドを追加。
 
 
-4.52 (未リリース)
------------------
+4.52 (2026 年 11 月 18 日)
+--------------------------
 
 - `Service` クラス
     * `isClientAssertionSignAlgOptional()` メソッドを追加。
@@ -28,21 +56,21 @@
 
 
 4.51 (2026 年 11 月 10 日)
------------------
+--------------------------
 
 - `Service` クラス
     * `getProtectedResources()` メソッドを追加。
     * `setProtectedResources(String[])` メソッドを追加。
 
 
-4.50 (2026 年 11 月 9 日)
------------------
+4.50 (2026 年 11 月 09 日)
+--------------------------
 
 - 機能的な変更なし。
 
 
 4.49 (2026 年 10 月 23 日)
------------------
+--------------------------
 
 - `Service` クラス
     * `isReturnFullPayload()` メソッドを追加。
@@ -53,7 +81,7 @@
 
 
 4.48 (2026 年 09 月 25 日)
------------------
+--------------------------
 
 - `Service` クラス
     * `isIdTokenDroppedOnIssueWithoutOpenid()` メソッドを追加。
@@ -61,7 +89,7 @@
 
 
 4.47 (2026 年 07 月 09 日)
------------------
+--------------------------
 
 - 新しい型
   * `CursorResponse` クラス
