@@ -1,7 +1,7 @@
 変更点
 ======
 
-4.54 (未リリース)
+4.55 (未リリース)
 -----------------
 
 - `AuthleteApi` インターフェース
@@ -9,6 +9,10 @@
     * `updateServiceJwks(String, Options)` メソッドを追加。
     * `deleteServiceJwks()` メソッドを追加。
     * `deleteServiceJwks(Options)` メソッドを追加。
+
+
+4.54 (2026 年 12 月 17 日)
+--------------------------
 
 - `IntrospectionResponse` クラス
     * `getWorkload()` メソッドを追加。

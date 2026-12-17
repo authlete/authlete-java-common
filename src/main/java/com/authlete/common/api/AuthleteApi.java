@@ -2028,7 +2028,7 @@ public interface AuthleteApi
      *
      * @throws AuthleteApiException
      *
-     * @since 4.54
+     * @since 4.55
      * @since Authlete 3.0.41
      */
     default String updateServiceJwks(String jwks) throws AuthleteApiException
@@ -2064,7 +2064,7 @@ public interface AuthleteApi
      *
      * @see <a href="https://tools.ietf.org/html/rfc7517">RFC 7517: JSON Web Key (JWK)</a>
      *
-     * @since 4.54
+     * @since 4.55
      * @since Authlete 3.0.41
      */
     String updateServiceJwks(String jwks, Options options) throws AuthleteApiException;
@@ -2081,7 +2081,7 @@ public interface AuthleteApi
      *
      * @throws AuthleteApiException
      *
-     * @since 4.54
+     * @since 4.55
      * @since Authlete 3.0.41
      */
     default void deleteServiceJwks() throws AuthleteApiException
@@ -2103,7 +2103,7 @@ public interface AuthleteApi
      *
      * @throws AuthleteApiException
      *
-     * @since 4.54
+     * @since 4.55
      * @since Authlete 3.0.41
      */
     void deleteServiceJwks(Options options) throws AuthleteApiException;
