@@ -1,6 +1,16 @@
 変更点
 ======
 
+4.54 (未リリース)
+-----------------
+
+- `AuthleteApi` インターフェース
+    * `updateServiceJwks(String)` メソッドを追加。
+    * `updateServiceJwks(String, Options)` メソッドを追加。
+    * `deleteServiceJwks()` メソッドを追加。
+    * `deleteServiceJwks(Options)` メソッドを追加。
+
+
 4.53 (未リリース)
 -----------------
 
