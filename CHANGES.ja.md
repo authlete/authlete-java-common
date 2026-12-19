@@ -1,6 +1,11 @@
 変更点
 ======
 
+- `CredentialIssuanceOrder` クラス
+    * `getRetainedClaims()` メソッドを追加。
+    * `setRetainedClaims(String[])` メソッドを追加。
+
+
 4.54 (2026 年 12 月 17 日)
 --------------------------
 

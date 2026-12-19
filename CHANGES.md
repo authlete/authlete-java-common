@@ -1,6 +1,11 @@
 CHANGES
 =======
 
+- `CredentialIssuanceOrder` class
+    * Added the `getRetainedClaims()` method.
+    * Added the `setRetainedClaims(String[])` method.
+
+
 4.54 (2026-12-17)
 -----------------
 
