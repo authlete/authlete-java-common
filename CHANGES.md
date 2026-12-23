@@ -1,7 +1,7 @@
 CHANGES
 =======
 
-4.55 (Unreleased)
+4.56 (Unreleased)
 -----------------
 
 - `AuthleteApi` interface
@@ -9,6 +9,14 @@ CHANGES
     * Added the `updateServiceJwks(String, Options)` method.
     * Added the `deleteServiceJwks()` method.
     * Added the `deleteServiceJwks(Options)` method.
+
+
+4.55 (2026-12-19)
+-----------------
+
+- `CredentialIssuanceOrder` class
+    * Added the `getRetainedClaims()` method.
+    * Added the `setRetainedClaims(String[])` method.
 
 
 4.54 (2026-12-17)

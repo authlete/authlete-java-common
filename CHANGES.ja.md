@@ -1,7 +1,7 @@
 変更点
 ======
 
-4.55 (未リリース)
+4.56 (未リリース)
 -----------------
 
 - `AuthleteApi` インターフェース
@@ -9,6 +9,14 @@
     * `updateServiceJwks(String, Options)` メソッドを追加。
     * `deleteServiceJwks()` メソッドを追加。
     * `deleteServiceJwks(Options)` メソッドを追加。
+
+
+4.55 (2026 年 12 月 19 日)
+--------------------------
+
+- `CredentialIssuanceOrder` クラス
+    * `getRetainedClaims()` メソッドを追加。
+    * `setRetainedClaims(String[])` メソッドを追加。
 
 
 4.54 (2026 年 12 月 17 日)

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023 Authlete, Inc.
+ * Copyright (C) 2023-2026 Authlete, Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -125,7 +125,9 @@ import java.io.Serializable;
  * <li>{@code nbf}
  * <li>{@code exp}
  * <li>{@code cnf}
- * <li>{@code type}
+ * <li>{@code vct}
+ * <li>{@code vct#integrity}
+ * <li>{@code aka_vcts}
  * <li>{@code status}
  * </ul>
  *
@@ -149,7 +151,7 @@ import java.io.Serializable;
  * </pre>
  *
  * <p>
- * Authlete may provide an advanced mechanism to control the behavior in the future.
+ * See also the explanation about the {@code retainedClaims} parameter.
  * </p>
  *
  * <h4>The {@code mso_mdoc} Format</h4>
@@ -367,6 +369,26 @@ import java.io.Serializable;
  * </p>
  * </blockquote>
  *
+ * <h3>The {@code retainedClaims} Parameter</h3>
+ *
+ * <blockquote>
+ * <p>
+ * This optional parameter specifies additional claims that should not be made
+ * selectively disclosable.
+ * </p>
+ *
+ * <p>
+ * By default, most claims are made selectively disclosable except for the ones
+ * that the SD-JWT VC specification explicitly states <i>"MUST NOT be selectively
+ * disclosed"</i> (e.g., {@code vct}).
+ * </p>
+ *
+ * <p>
+ * The claims specified by this parameter will be kept as-is rather than being
+ * made selectively disclosable.
+ * </p>
+ * </blockquote>
+ *
  * @since 3.67
  * @since Authlete 3.0
  *
@@ -410,6 +432,15 @@ public class CredentialIssuanceOrder implements Serializable
      * to be issued.
      */
     private String signingKeyId;
+
+
+    /**
+     * The retained claims that should not be made selectively disclosable.
+     *
+     * @since 4.55
+     * @since Authlete 3.0.41
+     */
+    private String[] retainedClaims;
 
 
     /**
@@ -576,6 +607,57 @@ public class CredentialIssuanceOrder implements Serializable
     public CredentialIssuanceOrder setSigningKeyId(String keyId)
     {
         this.signingKeyId = keyId;
+
+        return this;
+    }
+
+
+    /**
+     * Get the names of the claims that should not be made selectively
+     * disclosable.
+     *
+     * <p>
+     * In addition to the default retained claims, claims specified by this
+     * property are kept as-it rather than without being made selectively
+     * disclosable.
+     * </p>
+     *
+     * @return
+     *         The names of the claims that should not be made selectively
+     *         disclosable.
+     *
+     * @since 4.55
+     * @Authlete 3.0.41
+     */
+    public String[] getRetainedClaims()
+    {
+        return retainedClaims;
+    }
+
+
+    /**
+     * Set the names of the claims that should not be made selectively
+     * disclosable.
+     *
+     * <p>
+     * In addition to the default retained claims, claims specified by this
+     * property are kept as-it rather than without being made selectively
+     * disclosable.
+     * </p>
+     *
+     * @param claimNames
+     *         The names of the claims that should not be made selectively
+     *         disclosable.
+     *
+     * @return
+     *         {@code this} object.
+     *
+     * @since 4.55
+     * @Authlete 3.0.41
+     */
+    public CredentialIssuanceOrder setRetainedClaims(String[] claimNames)
+    {
+        this.retainedClaims = claimNames;
 
         return this;
     }
