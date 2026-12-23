@@ -82,7 +82,7 @@ public class ServiceJwksApiTest
         requestContentType   = exchange.getRequestHeaders().getFirst("Content-Type");
         requestBody          = read(exchange.getRequestBody());
 
-        if ("PUT".equals(requestMethod))
+        if (!"DELETE".equals(requestMethod))
         {
             byte[] body = PUBLIC_JWKS.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", "application/json");
@@ -141,5 +141,46 @@ public class ServiceJwksApiTest
         assertEquals("Bearer " + ACCESS_TOKEN, requestAuthorization);
         assertEquals("", requestBody);
         assertNull(requestContentType);
+    }
+
+
+    @Test
+    public void federationJwksMethodsCallTheirOwnApi()
+    {
+        String path = "/api/" + SERVICE_ID + "/federation/jwks";
+
+        assertEquals(PUBLIC_JWKS, api.getServiceFederationJwks());
+        assertRequest("GET", path, "");
+
+        assertEquals(PUBLIC_JWKS, api.updateServiceFederationJwks(PRIVATE_JWKS));
+        assertRequest("PUT", path, PRIVATE_JWKS);
+
+        api.deleteServiceFederationJwks();
+        assertRequest("DELETE", path, "");
+    }
+
+
+    @Test
+    public void credentialJwksMethodsCallTheirOwnApi()
+    {
+        String path = "/api/" + SERVICE_ID + "/credential/jwks";
+
+        assertEquals(PUBLIC_JWKS, api.getServiceCredentialJwks());
+        assertRequest("GET", path, "");
+
+        assertEquals(PUBLIC_JWKS, api.updateServiceCredentialJwks(PRIVATE_JWKS));
+        assertRequest("PUT", path, PRIVATE_JWKS);
+
+        api.deleteServiceCredentialJwks();
+        assertRequest("DELETE", path, "");
+    }
+
+
+    private void assertRequest(String method, String path, String body)
+    {
+        assertEquals(method, requestMethod);
+        assertEquals(path, requestPath);
+        assertEquals("Bearer " + ACCESS_TOKEN, requestAuthorization);
+        assertEquals(body, requestBody);
     }
 }

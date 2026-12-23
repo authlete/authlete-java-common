@@ -1908,7 +1908,13 @@ public interface AuthleteApi
      * @see <a href="https://tools.ietf.org/html/rfc7517">RFC 7517: JSON Web Key (JWK)</a>
      *
      * @since 1.28
+     *
+     * @deprecated
+     *         Authlete 3.0.41 and later ignore {@code includePrivateKeys} and
+     *         return only the public parts of the keys. Use
+     *         {@link #getServiceJwks()} instead.
      */
+    @Deprecated
     default String getServiceJwks(boolean pretty, boolean includePrivateKeys) throws AuthleteApiException
     {
         return getServiceJwks(pretty, includePrivateKeys, null);
@@ -2004,7 +2010,13 @@ public interface AuthleteApi
      * @see <a href="https://tools.ietf.org/html/rfc7517">RFC 7517: JSON Web Key (JWK)</a>
      *
      * @since 4.15
+     *
+     * @deprecated
+     *         Authlete 3.0.41 and later ignore {@code includePrivateKeys} and
+     *         return only the public parts of the keys. Use
+     *         {@link #getServiceJwks(Options)} instead.
      */
+    @Deprecated
     String getServiceJwks(boolean pretty, boolean includePrivateKeys, Options options) throws AuthleteApiException;
 
 
@@ -2107,6 +2119,298 @@ public interface AuthleteApi
      * @since Authlete 3.0.41
      */
     void deleteServiceJwks(Options options) throws AuthleteApiException;
+
+
+    /**
+     * Get the federation JWK Set of the service by calling Authlete's
+     * {@code GET /api/{serviceId}/federation/jwks} API.
+     *
+     * <p>
+     * This method is an alias of {@link #getServiceFederationJwks(Options)
+     * getServiceFederationJwks}{@code (null)}.
+     * </p>
+     *
+     * @return
+     *         JSON representation of the stored JWK Set, which contains
+     *         only the public parts of the keys. {@code null} is returned
+     *         when the service has no federation JWK Set.
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    default String getServiceFederationJwks() throws AuthleteApiException
+    {
+        return getServiceFederationJwks(null);
+    }
+
+
+    /**
+     * Get the federation JWK Set of the service by calling Authlete's
+     * {@code GET /api/{serviceId}/federation/jwks} API.
+     *
+     * @param options
+     *         Request options.
+     *
+     * @return
+     *         JSON representation of the stored JWK Set, which contains
+     *         only the public parts of the keys. {@code null} is returned
+     *         when the service has no federation JWK Set.
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    String getServiceFederationJwks(Options options) throws AuthleteApiException;
+
+
+    /**
+     * Replace the federation JWK Set of the service by calling Authlete's
+     * {@code PUT /api/{serviceId}/federation/jwks} API.
+     *
+     * <p>
+     * This method is an alias of {@link #updateServiceFederationJwks(String, Options)
+     * updateServiceFederationJwks}{@code (jwks, null)}.
+     * </p>
+     *
+     * @param jwks
+     *         JSON representation of the new federation JWK Set of the service. It
+     *         must contain at least one key. Private keys must be included
+     *         for the keys the service signs entity statements with.
+     *
+     * @return
+     *         JSON representation of the stored JWK Set, which contains
+     *         only the public parts of the keys.
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    default String updateServiceFederationJwks(String jwks) throws AuthleteApiException
+    {
+        return updateServiceFederationJwks(jwks, null);
+    }
+
+
+    /**
+     * Replace the federation JWK Set of the service by calling Authlete's
+     * {@code PUT /api/{serviceId}/federation/jwks} API.
+     *
+     * <p>
+     * Unlike {@code /service/update}, this API changes only the federation JWK Set of
+     * the service. The response never contains private keys. To remove the
+     * JWK Set, use {@link #deleteServiceFederationJwks(Options)} instead of passing an
+     * empty JWK Set.
+     * </p>
+     *
+     * @param jwks
+     *         JSON representation of the new federation JWK Set of the service. It
+     *         must contain at least one key. Private keys must be included
+     *         for the keys the service signs entity statements with.
+     *
+     * @param options
+     *         Request options.
+     *
+     * @return
+     *         JSON representation of the stored JWK Set, which contains
+     *         only the public parts of the keys.
+     *
+     * @throws AuthleteApiException
+     *
+     * @see <a href="https://tools.ietf.org/html/rfc7517">RFC 7517: JSON Web Key (JWK)</a>
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    String updateServiceFederationJwks(String jwks, Options options) throws AuthleteApiException;
+
+
+    /**
+     * Delete the federation JWK Set of the service by calling Authlete's
+     * {@code DELETE /api/{serviceId}/federation/jwks} API.
+     *
+     * <p>
+     * This method is an alias of {@link #deleteServiceFederationJwks(Options)
+     * deleteServiceFederationJwks}{@code (null)}.
+     * </p>
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    default void deleteServiceFederationJwks() throws AuthleteApiException
+    {
+        deleteServiceFederationJwks(null);
+    }
+
+
+    /**
+     * Delete the federation JWK Set of the service by calling Authlete's
+     * {@code DELETE /api/{serviceId}/federation/jwks} API.
+     *
+     * <p>
+     * Calling this method when the service has no federation JWK Set is not an error.
+     * </p>
+     *
+     * @param options
+     *         Request options.
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    void deleteServiceFederationJwks(Options options) throws AuthleteApiException;
+
+
+    /**
+     * Get the credential JWK Set of the service by calling Authlete's
+     * {@code GET /api/{serviceId}/credential/jwks} API.
+     *
+     * <p>
+     * This method is an alias of {@link #getServiceCredentialJwks(Options)
+     * getServiceCredentialJwks}{@code (null)}.
+     * </p>
+     *
+     * @return
+     *         JSON representation of the stored JWK Set, which contains
+     *         only the public parts of the keys. {@code null} is returned
+     *         when the service has no credential JWK Set.
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    default String getServiceCredentialJwks() throws AuthleteApiException
+    {
+        return getServiceCredentialJwks(null);
+    }
+
+
+    /**
+     * Get the credential JWK Set of the service by calling Authlete's
+     * {@code GET /api/{serviceId}/credential/jwks} API.
+     *
+     * @param options
+     *         Request options.
+     *
+     * @return
+     *         JSON representation of the stored JWK Set, which contains
+     *         only the public parts of the keys. {@code null} is returned
+     *         when the service has no credential JWK Set.
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    String getServiceCredentialJwks(Options options) throws AuthleteApiException;
+
+
+    /**
+     * Replace the credential JWK Set of the service by calling Authlete's
+     * {@code PUT /api/{serviceId}/credential/jwks} API.
+     *
+     * <p>
+     * This method is an alias of {@link #updateServiceCredentialJwks(String, Options)
+     * updateServiceCredentialJwks}{@code (jwks, null)}.
+     * </p>
+     *
+     * @param jwks
+     *         JSON representation of the new credential JWK Set of the service. It
+     *         must contain at least one key. Private keys must be included
+     *         for the keys the service signs verifiable credentials with.
+     *
+     * @return
+     *         JSON representation of the stored JWK Set, which contains
+     *         only the public parts of the keys.
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    default String updateServiceCredentialJwks(String jwks) throws AuthleteApiException
+    {
+        return updateServiceCredentialJwks(jwks, null);
+    }
+
+
+    /**
+     * Replace the credential JWK Set of the service by calling Authlete's
+     * {@code PUT /api/{serviceId}/credential/jwks} API.
+     *
+     * <p>
+     * Unlike {@code /service/update}, this API changes only the credential JWK Set of
+     * the service. The response never contains private keys. To remove the
+     * JWK Set, use {@link #deleteServiceCredentialJwks(Options)} instead of passing an
+     * empty JWK Set.
+     * </p>
+     *
+     * @param jwks
+     *         JSON representation of the new credential JWK Set of the service. It
+     *         must contain at least one key. Private keys must be included
+     *         for the keys the service signs verifiable credentials with.
+     *
+     * @param options
+     *         Request options.
+     *
+     * @return
+     *         JSON representation of the stored JWK Set, which contains
+     *         only the public parts of the keys.
+     *
+     * @throws AuthleteApiException
+     *
+     * @see <a href="https://tools.ietf.org/html/rfc7517">RFC 7517: JSON Web Key (JWK)</a>
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    String updateServiceCredentialJwks(String jwks, Options options) throws AuthleteApiException;
+
+
+    /**
+     * Delete the credential JWK Set of the service by calling Authlete's
+     * {@code DELETE /api/{serviceId}/credential/jwks} API.
+     *
+     * <p>
+     * This method is an alias of {@link #deleteServiceCredentialJwks(Options)
+     * deleteServiceCredentialJwks}{@code (null)}.
+     * </p>
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    default void deleteServiceCredentialJwks() throws AuthleteApiException
+    {
+        deleteServiceCredentialJwks(null);
+    }
+
+
+    /**
+     * Delete the credential JWK Set of the service by calling Authlete's
+     * {@code DELETE /api/{serviceId}/credential/jwks} API.
+     *
+     * <p>
+     * Calling this method when the service has no credential JWK Set is not an error.
+     * </p>
+     *
+     * @param options
+     *         Request options.
+     *
+     * @throws AuthleteApiException
+     *
+     * @since 4.56
+     * @since Authlete 3.0.41
+     */
+    void deleteServiceCredentialJwks(Options options) throws AuthleteApiException;
 
 
     /**
