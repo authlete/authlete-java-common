@@ -1,6 +1,35 @@
 変更点
 ======
 
+4.56 (未リリース)
+-----------------
+
+- `AuthleteApi` インターフェース
+    * `updateServiceJwks(String)` メソッドを追加。
+    * `updateServiceJwks(String, Options)` メソッドを追加。
+    * `deleteServiceJwks()` メソッドを追加。
+    * `deleteServiceJwks(Options)` メソッドを追加。
+    * `getServiceFederationJwks()` メソッドを追加。
+    * `getServiceFederationJwks(Options)` メソッドを追加。
+    * `updateServiceFederationJwks(String)` メソッドを追加。
+    * `updateServiceFederationJwks(String, Options)` メソッドを追加。
+    * `deleteServiceFederationJwks()` メソッドを追加。
+    * `deleteServiceFederationJwks(Options)` メソッドを追加。
+    * `getServiceCredentialJwks()` メソッドを追加。
+    * `getServiceCredentialJwks(Options)` メソッドを追加。
+    * `updateServiceCredentialJwks(String)` メソッドを追加。
+    * `updateServiceCredentialJwks(String, Options)` メソッドを追加。
+    * `deleteServiceCredentialJwks()` メソッドを追加。
+    * `deleteServiceCredentialJwks(Options)` メソッドを追加。
+    * `getServiceJwks(boolean, boolean)` メソッドを deprecated 化。
+    * `getServiceJwks(boolean, boolean, Options)` メソッドを deprecated 化。
+
+- `Service` クラス
+    * `setJwks(String)` メソッドを deprecated 化。
+    * `setFederationJwks(String)` メソッドを deprecated 化。
+    * `setCredentialJwks(String)` メソッドを deprecated 化。
+
+
 4.55 (2026 年 12 月 19 日)
 --------------------------
 

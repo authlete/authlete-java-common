@@ -2639,7 +2639,14 @@ public class Service implements Serializable
      *
      * @return
      *         {@code this} object.
+     *
+     * @deprecated
+     *         To replace the keys of an existing service, use {@link
+     *         com.authlete.common.api.AuthleteApi#updateServiceJwks(String)
+     *         AuthleteApi.updateServiceJwks(String)}. This property is
+     *         still used when a service is created.
      */
+    @Deprecated
     public Service setJwks(String jwks)
     {
         this.jwks = jwks;
@@ -9618,7 +9625,14 @@ public class Service implements Serializable
      *
      * @see <a href="https://openid.net/specs/openid-federation-1_0.html"
      *      >OpenID Federation 1.0</a>
+     *
+     * @deprecated
+     *         To replace the keys of an existing service, use {@link
+     *         com.authlete.common.api.AuthleteApi#updateServiceFederationJwks(String)
+     *         AuthleteApi.updateServiceFederationJwks(String)}. This property is
+     *         still used when a service is created.
      */
+    @Deprecated
     public Service setFederationJwks(String jwks)
     {
         this.federationJwks = jwks;
@@ -11875,7 +11889,14 @@ public class Service implements Serializable
      *
      * @since 3.67
      * @since Authlete 3.0
+     *
+     * @deprecated
+     *         To replace the keys of an existing service, use {@link
+     *         com.authlete.common.api.AuthleteApi#updateServiceCredentialJwks(String)
+     *         AuthleteApi.updateServiceCredentialJwks(String)}. This property is
+     *         still used when a service is created.
      */
+    @Deprecated
     public Service setCredentialJwks(String jwks)
     {
         this.credentialJwks = jwks;

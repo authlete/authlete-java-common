@@ -173,6 +173,9 @@ public class AuthleteApiImplV3 extends AuthleteApiBasicImpl
     private static final String SERVICE_GET_API_PATH                          = "/api/%d/service/get";
     private static final String SERVICE_GET_LIST_API_PATH                     = "/api/service/get/list";
     private static final String SERVICE_JWKS_GET_API_PATH                     = "/api/%d/service/jwks/get";
+    private static final String SERVICE_JWKS_API_PATH                         = "/api/%d/jwks";
+    private static final String SERVICE_FEDERATION_JWKS_API_PATH              = "/api/%d/federation/jwks";
+    private static final String SERVICE_CREDENTIAL_JWKS_API_PATH              = "/api/%d/credential/jwks";
     private static final String SERVICE_UPDATE_API_PATH                       = "/api/%d/service/update";
     private static final String CLIENT_CREATE_API_PATH                        = "/api/%d/client/create";
     private static final String CLIENT_REGISTRATION_API_PATH                  = "/api/%d/client/registration";
@@ -314,6 +317,12 @@ public class AuthleteApiImplV3 extends AuthleteApiBasicImpl
     }
 
 
+    private <TResponse> TResponse callPutApi(String path, Object request, Class<TResponse> responseClass, Options options)
+    {
+        return callPutApi(mAuth, path, request, responseClass, options);
+    }
+
+
     private abstract static class ApiCaller<TResponse> implements AuthleteApiCall<TResponse>
     {
         protected final String mPath;
@@ -416,6 +425,22 @@ public class AuthleteApiImplV3 extends AuthleteApiBasicImpl
         public TResponse call()
         {
             return callPostApi(mPath, mRequest, mResponseClass, mOptions);
+        }
+    }
+
+
+    private class PutApiCaller<TResponse> extends ApiCaller<TResponse>
+    {
+        PutApiCaller(Class<TResponse> responseClass, Object request, String format, Object... args)
+        {
+            super(responseClass, request, format, args);
+        }
+
+
+        @Override
+        public TResponse call()
+        {
+            return callPutApi(mPath, mRequest, mResponseClass, mOptions);
         }
     }
 
@@ -803,6 +828,7 @@ public class AuthleteApiImplV3 extends AuthleteApiBasicImpl
     /**
      * Call {@code /api/{serviceId}/service/jwks/get} API
      */
+    @Deprecated
     @Override
     public String getServiceJwks(boolean pretty, boolean includePrivateKeys, Options options) throws AuthleteApiException
     {
@@ -811,6 +837,110 @@ public class AuthleteApiImplV3 extends AuthleteApiBasicImpl
                         String.class, SERVICE_JWKS_GET_API_PATH, mServiceId)
                         .addParam("pretty", pretty)
                         .addParam("includePrivateKeys", includePrivateKeys)
+                        .setOptions(options));
+    }
+
+
+    /**
+     * Call {@code PUT /api/{serviceId}/jwks} API
+     */
+    @Override
+    public String updateServiceJwks(String jwks, Options options) throws AuthleteApiException
+    {
+        return executeApiCall(
+                new PutApiCaller<String>(
+                        String.class, jwks, SERVICE_JWKS_API_PATH, mServiceId)
+                        .setOptions(options));
+    }
+
+
+    /**
+     * Call {@code DELETE /api/{serviceId}/jwks} API
+     */
+    @Override
+    public void deleteServiceJwks(Options options) throws AuthleteApiException
+    {
+        executeApiCall(
+                new DeleteApiCaller(
+                        SERVICE_JWKS_API_PATH, mServiceId)
+                        .setOptions(options));
+    }
+
+
+    /**
+     * Call {@code GET /api/{serviceId}/federation/jwks} API
+     */
+    @Override
+    public String getServiceFederationJwks(Options options) throws AuthleteApiException
+    {
+        return executeApiCall(
+                new GetApiCaller<String>(
+                        String.class, SERVICE_FEDERATION_JWKS_API_PATH, mServiceId)
+                        .setOptions(options));
+    }
+
+
+    /**
+     * Call {@code PUT /api/{serviceId}/federation/jwks} API
+     */
+    @Override
+    public String updateServiceFederationJwks(String jwks, Options options) throws AuthleteApiException
+    {
+        return executeApiCall(
+                new PutApiCaller<String>(
+                        String.class, jwks, SERVICE_FEDERATION_JWKS_API_PATH, mServiceId)
+                        .setOptions(options));
+    }
+
+
+    /**
+     * Call {@code DELETE /api/{serviceId}/federation/jwks} API
+     */
+    @Override
+    public void deleteServiceFederationJwks(Options options) throws AuthleteApiException
+    {
+        executeApiCall(
+                new DeleteApiCaller(
+                        SERVICE_FEDERATION_JWKS_API_PATH, mServiceId)
+                        .setOptions(options));
+    }
+
+
+    /**
+     * Call {@code GET /api/{serviceId}/credential/jwks} API
+     */
+    @Override
+    public String getServiceCredentialJwks(Options options) throws AuthleteApiException
+    {
+        return executeApiCall(
+                new GetApiCaller<String>(
+                        String.class, SERVICE_CREDENTIAL_JWKS_API_PATH, mServiceId)
+                        .setOptions(options));
+    }
+
+
+    /**
+     * Call {@code PUT /api/{serviceId}/credential/jwks} API
+     */
+    @Override
+    public String updateServiceCredentialJwks(String jwks, Options options) throws AuthleteApiException
+    {
+        return executeApiCall(
+                new PutApiCaller<String>(
+                        String.class, jwks, SERVICE_CREDENTIAL_JWKS_API_PATH, mServiceId)
+                        .setOptions(options));
+    }
+
+
+    /**
+     * Call {@code DELETE /api/{serviceId}/credential/jwks} API
+     */
+    @Override
+    public void deleteServiceCredentialJwks(Options options) throws AuthleteApiException
+    {
+        executeApiCall(
+                new DeleteApiCaller(
+                        SERVICE_CREDENTIAL_JWKS_API_PATH, mServiceId)
                         .setOptions(options));
     }
 

@@ -1,6 +1,35 @@
 CHANGES
 =======
 
+4.56 (Unreleased)
+-----------------
+
+- `AuthleteApi` interface
+    * Added the `updateServiceJwks(String)` method.
+    * Added the `updateServiceJwks(String, Options)` method.
+    * Added the `deleteServiceJwks()` method.
+    * Added the `deleteServiceJwks(Options)` method.
+    * Added the `getServiceFederationJwks()` method.
+    * Added the `getServiceFederationJwks(Options)` method.
+    * Added the `updateServiceFederationJwks(String)` method.
+    * Added the `updateServiceFederationJwks(String, Options)` method.
+    * Added the `deleteServiceFederationJwks()` method.
+    * Added the `deleteServiceFederationJwks(Options)` method.
+    * Added the `getServiceCredentialJwks()` method.
+    * Added the `getServiceCredentialJwks(Options)` method.
+    * Added the `updateServiceCredentialJwks(String)` method.
+    * Added the `updateServiceCredentialJwks(String, Options)` method.
+    * Added the `deleteServiceCredentialJwks()` method.
+    * Added the `deleteServiceCredentialJwks(Options)` method.
+    * Deprecated the `getServiceJwks(boolean, boolean)` method.
+    * Deprecated the `getServiceJwks(boolean, boolean, Options)` method.
+
+- `Service` class
+    * Deprecated the `setJwks(String)` method.
+    * Deprecated the `setFederationJwks(String)` method.
+    * Deprecated the `setCredentialJwks(String)` method.
+
+
 4.55 (2026-12-19)
 -----------------
 
