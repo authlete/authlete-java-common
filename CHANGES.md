@@ -1,6 +1,11 @@
 CHANGES
 =======
 
+- `Service` class
+    * Removed the `isWagResourceOptional()` method.
+    * Removed the `setWagResourceOptional(boolean)` method.
+
+
 4.55 (2026-12-19)
 -----------------
 
