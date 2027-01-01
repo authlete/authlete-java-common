@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2026 Authlete, Inc.
+ * Copyright (C) 2014-2027 Authlete, Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -2247,16 +2247,6 @@ public class Service implements Serializable
      * @since Authlete 3.0.41
      */
     private WorkloadIdentityProvider[] workloadIdentityProviders;
-
-
-    /**
-     * The flag indicating whether the resource request parameter is optional
-     * in workload authorization grant requests.
-     *
-     * @since 4.54
-     * @since Authlete 3.0.41
-     */
-    private boolean wagResourceOptional;
 
 
     /**
@@ -14557,45 +14547,6 @@ public class Service implements Serializable
     public Service setWorkloadIdentityProviders(WorkloadIdentityProvider[] workloadIdentityProviders)
     {
         this.workloadIdentityProviders = workloadIdentityProviders;
-
-        return this;
-    }
-
-
-    /**
-     * Get the flag indicating whether the {@code resource} request parameter
-     * is optional in workload authorization grant requests.
-     *
-     * @return
-     *         {@code true} if the {@code resource} request parameter is
-     *         optional in workload authorization grant requests.
-     *
-     * @since 4.54
-     * @since Authlete 3.0.41
-     */
-    public boolean isWagResourceOptional()
-    {
-        return wagResourceOptional;
-    }
-
-
-    /**
-     * Set the flag indicating whether the {@code resource} request parameter
-     * is optional in workload authorization grant requests.
-     *
-     * @param optional
-     *         {@code true} to make the {@code resource} request parameter
-     *         optional in workload authorization grant requests.
-     *
-     * @return
-     *         {@code this} object.
-     *
-     * @since 4.54
-     * @since Authlete 3.0.41
-     */
-    public Service setWagResourceOptional(boolean optional)
-    {
-        this.wagResourceOptional = optional;
 
         return this;
     }
