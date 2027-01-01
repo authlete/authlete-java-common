@@ -1,6 +1,9 @@
 変更点
 ======
 
+4.56 (2027 年 01 月 01 日)
+--------------------------
+
 - `Service` クラス
     * `isWagResourceOptional()` メソッドを削除。
     * `setWagResourceOptional(boolean)` メソッドを削除。
